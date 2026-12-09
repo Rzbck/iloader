@@ -1,4 +1,5 @@
 name: Experimental Watch macOS
+# CI enabled: trigger universal build
 on:
   push:
     branches: ['experimental/watch-companion-macos-20261209']
