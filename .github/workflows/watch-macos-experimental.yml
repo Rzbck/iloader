@@ -20,9 +20,10 @@ jobs:
       - name: Verify architecture and checksums
         run: |
           set -euo pipefail
-          app=$(find src-tauri/target/universal-apple-darwin/release/bundle -name '*.app' -type d -print -quit)
-          test -n "$app"
-          lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/iloader"
+          binary=src-tauri/target/universal-apple-darwin/release/iloader
+          test -f "$binary"
+          lipo -info "$binary"
+          lipo -verify_arch arm64 x86_64 "$binary"
           find src-tauri/target/universal-apple-darwin/release/bundle -name '*.dmg' -exec shasum -a 256 {} \; > SHA256SUMS.txt
           test -s SHA256SUMS.txt
       - uses: actions/upload-artifact@v7
